@@ -1,0 +1,2422 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMAT 750+ Study Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --surface3: #26262e;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0f0f4;
+    --muted: #888896;
+    --accent: #c8ff00;
+    --accent2: #00d4aa;
+    --accent3: #ff6b35;
+    --accent4: #a78bfa;
+    --red: #ff4444;
+    --gold: #f5c518;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(200,255,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,255,0,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  /* STATS ROW */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .progress-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .progress-pct {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .progress-bar-bg {
+    background: var(--surface2);
+    border-radius: 8px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 8px;
+    transition: width 0.5s ease;
+  }
+  .progress-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SCORE MILESTONES */
+  .milestones {
+    display: flex;
+    gap: 12px;
+    padding: 0 2rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .milestone {
+    flex: 1;
+    min-width: 130px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .milestone.active { border-color: var(--accent); }
+  .milestone.done { border-color: var(--accent2); background: rgba(0,212,170,0.05); }
+  .milestone-week {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+  .milestone-score {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .milestone.active .milestone-score { color: var(--accent); }
+  .milestone.done .milestone-score { color: var(--accent2); }
+  .milestone-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .milestone-badge {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--surface3);
+    margin-top: 0.5rem;
+  }
+  .milestone.active .milestone-badge { background: var(--accent); }
+  .milestone.done .milestone-badge { background: var(--accent2); }
+
+  /* TABS / PHASE NAV */
+  .phase-nav {
+    display: flex;
+    gap: 8px;
+    padding: 0 2rem 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .phase-btn {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .phase-btn:hover { border-color: var(--border2); color: var(--text); }
+  .phase-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 500; }
+
+  /* MAIN CONTENT */
+  .main { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .phase-block { display: none; }
+  .phase-block.visible { display: block; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .phase-icon.p1 { background: rgba(200,255,0,0.1); }
+  .phase-icon.p2 { background: rgba(0,212,170,0.1); }
+  .phase-icon.p3 { background: rgba(167,139,250,0.1); }
+  .phase-icon.p4 { background: rgba(245,197,24,0.1); }
+  .phase-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .phase-subtitle { font-size: 13px; color: var(--muted); }
+  .phase-weeks { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* WEEK CARD */
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card:hover { border-color: var(--border2); }
+  .week-card.completed { border-color: rgba(0,212,170,0.3); }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .week-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    min-width: 52px;
+  }
+  .week-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .week-complete-btn {
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .week-complete-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .week-card.completed .week-complete-btn { background: rgba(0,212,170,0.1); border-color: var(--accent2); color: var(--accent2); }
+  .week-chevron {
+    color: var(--muted);
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+  .week-card.open .week-chevron { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+  }
+  .week-card.open .week-body { display: block; }
+
+  /* DAY GRID */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .day-item {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .day-item:hover { border-color: var(--border2); }
+  .day-item.done { background: rgba(0,212,170,0.05); border-color: rgba(0,212,170,0.2); }
+  .day-checkbox {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border2);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .day-item.done .day-checkbox {
+    background: var(--accent2);
+    border-color: var(--accent2);
+  }
+  .day-item.done .day-checkbox::after { content: '✓'; font-size: 11px; color: #000; font-weight: 700; }
+  .day-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .day-task { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .day-item.done .day-task { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent2); }
+  .day-hours {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* WEEKEND HIGHLIGHT */
+  .day-item.weekend { border-color: rgba(200,255,0,0.1); }
+  .day-item.weekend .day-label { color: var(--accent); }
+  .day-item.weekend:hover { border-color: rgba(200,255,0,0.3); }
+
+  /* TOPIC TAG */
+  .topic-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 4px;
+  }
+  .tag-quant { background: rgba(200,255,0,0.1); color: var(--accent); }
+  .tag-verbal { background: rgba(167,139,250,0.1); color: var(--accent4); }
+  .tag-ir { background: rgba(0,212,170,0.1); color: var(--accent2); }
+  .tag-mock { background: rgba(255,107,53,0.1); color: var(--accent3); }
+  .tag-review { background: rgba(245,197,24,0.1); color: var(--gold); }
+
+  /* WEEKLY SCHEDULE TABLE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    font-size: 13px;
+  }
+  .schedule-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .schedule-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table td:first-child { font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .schedule-table td.weekend-row { color: var(--accent); }
+  .time-badge {
+    display: inline-block;
+    background: var(--surface3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+
+  /* KEY RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 1.5rem;
+  }
+  .rule-card {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+  .rule-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .rule-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ASSESSMENT RESULTS */
+  .assessment {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .assessment-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .subject-bars { display: flex; flex-direction: column; gap: 10px; }
+  .subject-row { display: flex; align-items: center; gap: 12px; }
+  .subject-name { font-size: 13px; color: var(--muted); min-width: 110px; }
+  .subject-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .subject-bar-fill { height: 100%; border-radius: 4px; }
+  .subject-score { font-size: 13px; font-weight: 500; min-width: 60px; text-align: right; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* GITHUB BANNER */
+  .github-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 2rem 1.5rem;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .github-banner svg { flex-shrink: 0; }
+  .github-banner-text { font-size: 13px; color: var(--muted); flex: 1; }
+  .github-banner-text strong { color: var(--text); }
+  .github-btn {
+    background: var(--text);
+    color: #000;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .github-btn:hover { opacity: 0.85; }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .main, .progress-section { padding-left: 1rem; padding-right: 1rem; }
+    .phase-nav, .milestones { padding-left: 1rem; padding-right: 1rem; }
+    .github-banner { margin-left: 1rem; margin-right: 1rem; flex-wrap: wrap; }
+    .stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">26-Week Program</div>
+  <h1>GMAT <span>750+</span><br>Study Plan</h1>
+  <p>Engineering professional — 7 years experience. 7–10 hours/week. Six months to target score.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">26</div><div class="stat-label">Weeks</div></div>
+    <div class="stat"><div class="stat-num">750+</div><div class="stat-label">Target Score</div></div>
+    <div class="stat"><div class="stat-num">10h</div><div class="stat-label">Max/Week</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Mock Tests</div></div>
+  </div>
+</div>
+
+<!-- GITHUB BANNER -->
+<div class="github-banner">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="#f0f0f4"></path>
+  </svg>
+  <div class="github-banner-text"><strong>Host on GitHub Pages:</strong> Save this file as <code>index.html</code> in your repo, enable GitHub Pages from Settings → Pages. Your progress saves in localStorage.</div>
+  <button class="github-btn" onclick="downloadSelf()">Download HTML</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-header">
+    <div class="progress-title">Overall Progress</div>
+    <div class="progress-pct" id="pct-label">0% complete</div>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="main-progress" style="width: 0%"></div>
+  </div>
+  <div class="progress-sub" id="progress-sub">0 of 145 tasks completed</div>
+</div>
+
+<!-- SCORE MILESTONES -->
+<div class="milestones">
+  <div class="milestone" id="ms-0">
+    <div class="milestone-week">Diagnostic</div>
+    <div class="milestone-score">580</div>
+    <div class="milestone-label">Starting point</div>
+    <div class="milestone-badge"></div>
+  </div>
+  <div class="milestone" id="ms-1">
+    <div class="milestone-week">Week 8 · Mock 1</div>
+    <div class="milestone-score">580–620</div>
+    <div class="milestone-label">Foundation built</div>
+    <div class="milestone-badge"></div>
+  </div>
+  <div class="milestone" id="ms-2">
+    <div class="milestone-week">Week 16 · Mock 2</div>
+    <div class="milestone-score">640–670</div>
+    <div class="milestone-label">Concepts deepened</div>
+    <div class="milestone-badge"></div>
+  </div>
+  <div class="milestone" id="ms-3">
+    <div class="milestone-week">Week 21 · Mock 3</div>
+    <div class="milestone-score">690–710</div>
+    <div class="milestone-label">Advanced practice</div>
+    <div class="milestone-badge"></div>
+  </div>
+  <div class="milestone" id="ms-4">
+    <div class="milestone-week">Week 22 · Mock 4</div>
+    <div class="milestone-score">720–740</div>
+    <div class="milestone-label">Almost there</div>
+    <div class="milestone-badge"></div>
+  </div>
+  <div class="milestone active" id="ms-5">
+    <div class="milestone-week">Exam Day</div>
+    <div class="milestone-score">750+</div>
+    <div class="milestone-label">Target score 🎯</div>
+    <div class="milestone-badge"></div>
+  </div>
+</div>
+
+<!-- PHASE NAV -->
+<div class="phase-nav">
+  <button class="phase-btn active" onclick="showPhase(0, this)">📋 Overview</button>
+  <button class="phase-btn" onclick="showPhase(1, this)">🔥 Phase 1 — Foundation</button>
+  <button class="phase-btn" onclick="showPhase(2, this)">📈 Phase 2 — Deepen</button>
+  <button class="phase-btn" onclick="showPhase(3, this)">🚀 Phase 3 — Advanced</button>
+  <button class="phase-btn" onclick="showPhase(4, this)">🏁 Phase 4 — Final Polish</button>
+  <button class="phase-btn" onclick="showPhase(5, this)">📅 Daily Schedule</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- PHASE 0: OVERVIEW -->
+<div class="phase-block visible" id="phase-0">
+
+  <div class="section-label">Diagnostic Assessment</div>
+  <div class="assessment">
+    <div class="assessment-title">Your Starting Profile</div>
+    <div class="subject-bars">
+      <div class="subject-row">
+        <div class="subject-name">Quant</div>
+        <div class="subject-bar-bg"><div class="subject-bar-fill" style="width:72%; background: linear-gradient(90deg,#c8ff00,#a0d400);"></div></div>
+        <div class="subject-score" style="color:#c8ff00">35–40 / 51</div>
+      </div>
+      <div class="subject-row">
+        <div class="subject-name">Verbal</div>
+        <div class="subject-bar-bg"><div class="subject-bar-fill" style="width:70%; background: linear-gradient(90deg,#a78bfa,#7c5cbf);"></div></div>
+        <div class="subject-score" style="color:#a78bfa">32–38 / 51</div>
+      </div>
+      <div class="subject-row">
+        <div class="subject-name">Int. Reasoning</div>
+        <div class="subject-bar-bg"><div class="subject-bar-fill" style="width:62%; background: linear-gradient(90deg,#00d4aa,#009977);"></div></div>
+        <div class="subject-score" style="color:#00d4aa">4–6 / 8</div>
+      </div>
+      <div class="subject-row">
+        <div class="subject-name">Est. Total</div>
+        <div class="subject-bar-bg"><div class="subject-bar-fill" style="width:62%; background: linear-gradient(90deg,#ff6b35,#cc4422);"></div></div>
+        <div class="subject-score" style="color:#ff6b35">580–620</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Key Strengths</div>
+  <div class="rules-grid" style="margin-bottom: 1.5rem;">
+    <div class="rule-card" style="border-left-color: var(--accent2)">
+      <div class="rule-num" style="color:var(--accent2)">✓</div>
+      <div class="rule-text">Logical &amp; deductive reasoning — sharp analytical mind</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--accent2)">
+      <div class="rule-num" style="color:var(--accent2)">✓</div>
+      <div class="rule-text">Quick learner — concepts come back fast after refresher</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--accent2)">
+      <div class="rule-num" style="color:var(--accent2)">✓</div>
+      <div class="rule-text">Verbal instincts — grammar and RC feel natural</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--accent2)">
+      <div class="rule-num" style="color:var(--accent2)">✓</div>
+      <div class="rule-text">Engineering background — quant edge once refreshed</div>
+    </div>
+  </div>
+
+  <div class="section-label">Key Areas to Fix</div>
+  <div class="rules-grid" style="margin-bottom: 2rem;">
+    <div class="rule-card" style="border-left-color: var(--red)">
+      <div class="rule-num" style="color:var(--red)">!</div>
+      <div class="rule-text">Careless errors — biggest enemy right now</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--red)">
+      <div class="rule-num" style="color:var(--red)">!</div>
+      <div class="rule-text">Formula recall — faded but comes back quickly</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--red)">
+      <div class="rule-num" style="color:var(--red)">!</div>
+      <div class="rule-text">Sign errors in algebra — quadratic traps</div>
+    </div>
+    <div class="rule-card" style="border-left-color: var(--red)">
+      <div class="rule-num" style="color:var(--red)">!</div>
+      <div class="rule-text">Arithmetic speed — need faster mental math</div>
+    </div>
+  </div>
+
+  <div class="section-label">Golden Rules</div>
+  <div class="rules-grid">
+    <div class="rule-card"><div class="rule-num">1</div><div class="rule-text">Never skip the error log — every wrong answer written with reason why</div></div>
+    <div class="rule-card"><div class="rule-num">2</div><div class="rule-text">Formula sheet built week 1, reviewed every single day — even 5 minutes</div></div>
+    <div class="rule-card"><div class="rule-num">3</div><div class="rule-text">Don't rush phases — if concept isn't clicking, take an extra day</div></div>
+    <div class="rule-card"><div class="rule-num">4</div><div class="rule-text">Mock tests are sacred — full exam conditions, no breaks</div></div>
+    <div class="rule-card"><div class="rule-num">5</div><div class="rule-text">Track score after every mock and celebrate the progress</div></div>
+  </div>
+
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase-block" id="phase-1">
+  <div class="phase-header">
+    <div class="phase-icon p1">🔥</div>
+    <div>
+      <div class="phase-title">Phase 1 — Foundation Rebuilding</div>
+      <div class="phase-subtitle">Revive dormant concepts, build the base</div>
+    </div>
+    <div class="phase-weeks">Weeks 1–8</div>
+  </div>
+  <div id="weeks-phase1"><div class="week-card" id="weeks-phase1_w0">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w0')">
+        <div class="week-num">Week 1</div>
+        <div class="week-title">Arithmetic Basics</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w0', 0, 'weeks-phase1')" id="weeks-phase1_w0_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w0_d0" onclick="toggleDay('weeks-phase1_w0_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Number properties — integers, factors, multiples, primes</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w0_d1" onclick="toggleDay('weeks-phase1_w0_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Sentence correction — subject-verb agreement rules</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w0_d2" onclick="toggleDay('weeks-phase1_w0_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 arithmetic questions (timed)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w0_d3" onclick="toggleDay('weeks-phase1_w0_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 sentence correction questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w0_d4" onclick="toggleDay('weeks-phase1_w0_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Review errors from the week, update error log</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w0_d5" onclick="toggleDay('weeks-phase1_w0_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Percentages — concepts, formulas, common GMAT traps</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w0_d6" onclick="toggleDay('weeks-phase1_w0_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">20 mixed arithmetic + percentage questions, review all errors</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w1">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w1')">
+        <div class="week-num">Week 2</div>
+        <div class="week-title">Fractions, Decimals &amp; Ratios</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w1', 1, 'weeks-phase1')" id="weeks-phase1_w1_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w1_d0" onclick="toggleDay('weeks-phase1_w1_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Fractions and decimals — operations and conversions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w1_d1" onclick="toggleDay('weeks-phase1_w1_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Sentence correction — verb tense rules</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w1_d2" onclick="toggleDay('weeks-phase1_w1_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 fraction/decimal questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w1_d3" onclick="toggleDay('weeks-phase1_w1_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 verb tense questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w1_d4" onclick="toggleDay('weeks-phase1_w1_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Ratios and proportions — concept revision</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w1_d5" onclick="toggleDay('weeks-phase1_w1_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — ratio word problems (20 questions)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w1_d6" onclick="toggleDay('weeks-phase1_w1_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Mixed review — Week 1 + Week 2 topics, timed 30 mins</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w2">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w2')">
+        <div class="week-num">Week 3</div>
+        <div class="week-title">Algebra Part 1</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w2', 2, 'weeks-phase1')" id="weeks-phase1_w2_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w2_d0" onclick="toggleDay('weeks-phase1_w2_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Linear equations — one and two variables</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w2_d1" onclick="toggleDay('weeks-phase1_w2_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Critical reasoning — argument structure basics</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w2_d2" onclick="toggleDay('weeks-phase1_w2_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 linear equation questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w2_d3" onclick="toggleDay('weeks-phase1_w2_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 critical reasoning questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w2_d4" onclick="toggleDay('weeks-phase1_w2_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Quadratic equations — factoring and formula revision</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w2_d5" onclick="toggleDay('weeks-phase1_w2_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — algebra mixed (30 questions, timed)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w2_d6" onclick="toggleDay('weeks-phase1_w2_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review errors + revise formula sheet</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w3">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w3')">
+        <div class="week-num">Week 4</div>
+        <div class="week-title">Algebra Part 2</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w3', 3, 'weeks-phase1')" id="weeks-phase1_w3_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w3_d0" onclick="toggleDay('weeks-phase1_w3_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Inequalities and absolute values</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w3_d1" onclick="toggleDay('weeks-phase1_w3_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Critical reasoning — strengthen and weaken question types</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w3_d2" onclick="toggleDay('weeks-phase1_w3_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 inequality questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w3_d3" onclick="toggleDay('weeks-phase1_w3_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 strengthen/weaken questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w3_d4" onclick="toggleDay('weeks-phase1_w3_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Word problems involving algebra</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w3_d5" onclick="toggleDay('weeks-phase1_w3_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — algebra word problems (25 questions)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w3_d6" onclick="toggleDay('weeks-phase1_w3_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Mini mock — quant only (20 questions, timed 35 mins)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w4">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w4')">
+        <div class="week-num">Week 5</div>
+        <div class="week-title">Geometry Part 1</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w4', 4, 'weeks-phase1')" id="weeks-phase1_w4_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w4_d0" onclick="toggleDay('weeks-phase1_w4_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Lines, angles, triangles — properties and formulas</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w4_d1" onclick="toggleDay('weeks-phase1_w4_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Reading comprehension — passage structure and main idea</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w4_d2" onclick="toggleDay('weeks-phase1_w4_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 triangle questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w4_d3" onclick="toggleDay('weeks-phase1_w4_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 2 RC passages with questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w4_d4" onclick="toggleDay('weeks-phase1_w4_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Circles — area, circumference, arc length</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w4_d5" onclick="toggleDay('weeks-phase1_w4_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — geometry mixed (25 questions)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w4_d6" onclick="toggleDay('weeks-phase1_w4_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review + update formula sheet with all geometry formulas</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w5">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w5')">
+        <div class="week-num">Week 6</div>
+        <div class="week-title">Geometry Part 2</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w5', 5, 'weeks-phase1')" id="weeks-phase1_w5_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w5_d0" onclick="toggleDay('weeks-phase1_w5_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Quadrilaterals, polygons, coordinate geometry</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w5_d1" onclick="toggleDay('weeks-phase1_w5_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Reading comprehension — detail and inference questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w5_d2" onclick="toggleDay('weeks-phase1_w5_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 coordinate geometry questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w5_d3" onclick="toggleDay('weeks-phase1_w5_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 2 RC passages focusing on inference</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w5_d4" onclick="toggleDay('weeks-phase1_w5_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">3D geometry — volume and surface area basics</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w5_d5" onclick="toggleDay('weeks-phase1_w5_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — full geometry mock section (30 questions, timed)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w5_d6" onclick="toggleDay('weeks-phase1_w5_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review errors + verbal review from Weeks 5–6</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w6">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w6')">
+        <div class="week-num">Week 7</div>
+        <div class="week-title">Statistics &amp; Number Properties</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w6', 6, 'weeks-phase1')" id="weeks-phase1_w6_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w6_d0" onclick="toggleDay('weeks-phase1_w6_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Mean, median, mode, range, standard deviation basics</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w6_d1" onclick="toggleDay('weeks-phase1_w6_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Sentence correction — parallelism and modifiers</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w6_d2" onclick="toggleDay('weeks-phase1_w6_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 statistics questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w6_d3" onclick="toggleDay('weeks-phase1_w6_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 parallelism/modifier questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w6_d4" onclick="toggleDay('weeks-phase1_w6_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Divisibility, remainders, odd/even number properties</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w6_d5" onclick="toggleDay('weeks-phase1_w6_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — statistics + number properties mixed (30 questions)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w6_d6" onclick="toggleDay('weeks-phase1_w6_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Mini mock — quant only (25 questions, timed 45 mins)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase1_w7" style="border-color: rgba(255,107,53,0.4);">
+      <div class="week-header" onclick="toggleWeek('weeks-phase1_w7')">
+        <div class="week-num">Week 8</div>
+        <div class="week-title">Phase 1 Review + MOCK TEST 1 🎯</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase1_w7', 7, 'weeks-phase1')" id="weeks-phase1_w7_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase1_w7_d0" onclick="toggleDay('weeks-phase1_w7_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Revise all quant formulas and concepts from Weeks 1–7</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w7_d1" onclick="toggleDay('weeks-phase1_w7_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Revise all verbal concepts from Weeks 1–7</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w7_d2" onclick="toggleDay('weeks-phase1_w7_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 20 mixed quant questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w7_d3" onclick="toggleDay('weeks-phase1_w7_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 20 mixed verbal questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase1_w7_d4" onclick="toggleDay('weeks-phase1_w7_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Rest or very light review only — conserve energy</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w7_d5" onclick="toggleDay('weeks-phase1_w7_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">🎯 FULL MOCK TEST 1 — full exam conditions, 3 hours</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 3h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase1_w7_d6" onclick="toggleDay('weeks-phase1_w7_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Deep review of Mock 1 — analyse every wrong answer</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div></div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase-block" id="phase-2">
+  <div class="phase-header">
+    <div class="phase-icon p2">📈</div>
+    <div>
+      <div class="phase-title">Phase 2 — Concept Deepening</div>
+      <div class="phase-subtitle">Harder problems, data sufficiency, timed sets</div>
+    </div>
+    <div class="phase-weeks">Weeks 9–16</div>
+  </div>
+  <div id="weeks-phase2"><div class="week-card" id="weeks-phase2_w0">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w0')">
+        <div class="week-num">Week 9</div>
+        <div class="week-title">Word Problems Intensive</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w0', 0, 'weeks-phase2')" id="weeks-phase2_w0_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w0_d0" onclick="toggleDay('weeks-phase2_w0_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Rate, time, work problems — master the SDT triangle</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w0_d1" onclick="toggleDay('weeks-phase2_w0_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Critical reasoning — assumption questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w0_d2" onclick="toggleDay('weeks-phase2_w0_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 rate/work problems</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w0_d3" onclick="toggleDay('weeks-phase2_w0_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 assumption questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w0_d4" onclick="toggleDay('weeks-phase2_w0_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Mixture and weighted average problems</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w0_d5" onclick="toggleDay('weeks-phase2_w0_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — word problems marathon (35 questions, timed)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w0_d6" onclick="toggleDay('weeks-phase2_w0_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review errors + target weak areas identified in Mock 1</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w1">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w1')">
+        <div class="week-num">Week 10</div>
+        <div class="week-title">Data Sufficiency — Introduction</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w1', 1, 'weeks-phase2')" id="weeks-phase2_w1_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w1_d0" onclick="toggleDay('weeks-phase2_w1_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Data sufficiency — what it is and how to approach it uniquely</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w1_d1" onclick="toggleDay('weeks-phase2_w1_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Reading comprehension — tone and author's purpose</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w1_d2" onclick="toggleDay('weeks-phase2_w1_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 basic data sufficiency questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w1_d3" onclick="toggleDay('weeks-phase2_w1_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 2 RC passages focusing on tone</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w1_d4" onclick="toggleDay('weeks-phase2_w1_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Data sufficiency — common traps and tricks to avoid</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w1_d5" onclick="toggleDay('weeks-phase2_w1_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — 25 data sufficiency questions (timed)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w1_d6" onclick="toggleDay('weeks-phase2_w1_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Mini mock — data sufficiency only (20 questions)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w2">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w2')">
+        <div class="week-num">Week 11</div>
+        <div class="week-title">Data Sufficiency — Advanced</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w2', 2, 'weeks-phase2')" id="weeks-phase2_w2_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w2_d0" onclick="toggleDay('weeks-phase2_w2_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Data sufficiency — number properties question types</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w2_d1" onclick="toggleDay('weeks-phase2_w2_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Sentence correction — comparisons and idioms</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w2_d2" onclick="toggleDay('weeks-phase2_w2_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 DS number property questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w2_d3" onclick="toggleDay('weeks-phase2_w2_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 comparison/idiom questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w2_d4" onclick="toggleDay('weeks-phase2_w2_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Data sufficiency — geometry and algebra question types</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w2_d5" onclick="toggleDay('weeks-phase2_w2_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — DS mixed (30 questions, timed)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w2_d6" onclick="toggleDay('weeks-phase2_w2_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review + verbal review from this week</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w3">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w3')">
+        <div class="week-num">Week 12</div>
+        <div class="week-title">Probability &amp; Combinatorics</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w3', 3, 'weeks-phase2')" id="weeks-phase2_w3_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w3_d0" onclick="toggleDay('weeks-phase2_w3_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Probability — basic concepts and formulas</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w3_d1" onclick="toggleDay('weeks-phase2_w3_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Critical reasoning — evaluate and bolden questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w3_d2" onclick="toggleDay('weeks-phase2_w3_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 15 probability questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w3_d3" onclick="toggleDay('weeks-phase2_w3_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 evaluate questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w3_d4" onclick="toggleDay('weeks-phase2_w3_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Permutations and combinations — basic concepts</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w3_d5" onclick="toggleDay('weeks-phase2_w3_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — probability + combinatorics mixed (25 questions)</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w3_d6" onclick="toggleDay('weeks-phase2_w3_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Mini mock — quant mixed (30 questions, timed 55 mins)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w4">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w4')">
+        <div class="week-num">Week 13</div>
+        <div class="week-title">Integrated Reasoning</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w4', 4, 'weeks-phase2')" id="weeks-phase2_w4_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w4_d0" onclick="toggleDay('weeks-phase2_w4_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">IR — table analysis and graphics interpretation</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w4_d1" onclick="toggleDay('weeks-phase2_w4_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">IR — multi-source reasoning strategies</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w4_d2" onclick="toggleDay('weeks-phase2_w4_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 10 IR table/graphics questions</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w4_d3" onclick="toggleDay('weeks-phase2_w4_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 10 IR multi-source questions</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w4_d4" onclick="toggleDay('weeks-phase2_w4_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">IR — two-part analysis questions</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w4_d5" onclick="toggleDay('weeks-phase2_w4_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — full IR section practice (timed 30 mins)</div>
+          <div><span class="topic-tag tag-ir">IR</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w4_d6" onclick="toggleDay('weeks-phase2_w4_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review IR + full verbal review from past weeks</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w5">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w5')">
+        <div class="week-num">Week 14</div>
+        <div class="week-title">Verbal Intensive Week</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w5', 5, 'weeks-phase2')" id="weeks-phase2_w5_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w5_d0" onclick="toggleDay('weeks-phase2_w5_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">RC — science and business passage strategies</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w5_d1" onclick="toggleDay('weeks-phase2_w5_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">SC — full grammar rule revision sprint</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w5_d2" onclick="toggleDay('weeks-phase2_w5_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Practice — 3 RC passages (timed)</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w5_d3" onclick="toggleDay('weeks-phase2_w5_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Practice — 20 SC questions (timed)</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w5_d4" onclick="toggleDay('weeks-phase2_w5_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">CR — all question types rapid revision</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w5_d5" onclick="toggleDay('weeks-phase2_w5_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — full verbal mock section (timed 75 mins)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w5_d6" onclick="toggleDay('weeks-phase2_w5_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Analyse verbal mock in detail — every error categorised</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w6">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w6')">
+        <div class="week-num">Week 15</div>
+        <div class="week-title">Speed &amp; Accuracy Training</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w6', 6, 'weeks-phase2')" id="weeks-phase2_w6_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w6_d0" onclick="toggleDay('weeks-phase2_w6_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Quant — timed sets, 10 questions in 20 minutes</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w6_d1" onclick="toggleDay('weeks-phase2_w6_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Verbal — timed sets, 10 questions in 20 minutes</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w6_d2" onclick="toggleDay('weeks-phase2_w6_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Mental math drills — calculation speed building</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w6_d3" onclick="toggleDay('weeks-phase2_w6_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Mixed timed sets — quant + verbal alternating</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w6_d4" onclick="toggleDay('weeks-phase2_w6_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Error log deep review — revisit all recurring mistake types</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w6_d5" onclick="toggleDay('weeks-phase2_w6_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">Deep dive — timed mixed mock (50 questions)</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w6_d6" onclick="toggleDay('weeks-phase2_w6_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Review + update error log + plan for Mock 2</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase2_w7" style="border-color: rgba(255,107,53,0.4);">
+      <div class="week-header" onclick="toggleWeek('weeks-phase2_w7')">
+        <div class="week-num">Week 16</div>
+        <div class="week-title">Phase 2 Review + MOCK TEST 2 🎯</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase2_w7', 7, 'weeks-phase2')" id="weeks-phase2_w7_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase2_w7_d0" onclick="toggleDay('weeks-phase2_w7_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Revise all quant topics from Phase 2</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w7_d1" onclick="toggleDay('weeks-phase2_w7_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Revise all verbal topics from Phase 2</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w7_d2" onclick="toggleDay('weeks-phase2_w7_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Mixed practice — 25 questions</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w7_d3" onclick="toggleDay('weeks-phase2_w7_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Mixed practice — 25 questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase2_w7_d4" onclick="toggleDay('weeks-phase2_w7_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Rest or very light review only</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w7_d5" onclick="toggleDay('weeks-phase2_w7_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">🎯 FULL MOCK TEST 2 — full exam conditions, 3 hours</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 3h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase2_w7_d6" onclick="toggleDay('weeks-phase2_w7_d6')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Deep review — compare with Mock 1, chart improvement</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div></div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase-block" id="phase-3">
+  <div class="phase-header">
+    <div class="phase-icon p3">🚀</div>
+    <div>
+      <div class="phase-title">Phase 3 — Advanced Practice</div>
+      <div class="phase-subtitle">700+ level questions, full simulations</div>
+    </div>
+    <div class="phase-weeks">Weeks 17–22</div>
+  </div>
+  <div id="weeks-phase3"><div class="week-card" id="weeks-phase3_w0">
+      <div class="week-header" onclick="toggleWeek('weeks-phase3_w0')">
+        <div class="week-num">Weeks 17–18</div>
+        <div class="week-title">Hard Quant — 700+ Level</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase3_w0', 0, 'weeks-phase3')" id="weeks-phase3_w0_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase3_w0_d0" onclick="toggleDay('weeks-phase3_w0_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">700+ level quant questions daily — push the difficulty ceiling</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w0_d1" onclick="toggleDay('weeks-phase3_w0_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">Heavy data sufficiency practice — target your weak DS types</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w0_d2" onclick="toggleDay('weeks-phase3_w0_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">Timed sets every single session — no untimed practice</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w0_d3" onclick="toggleDay('weeks-phase3_w0_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Full quant mock sections — Saturday deep session</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w0_d4" onclick="toggleDay('weeks-phase3_w0_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Error log + formula review — Sunday</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase3_w1">
+      <div class="week-header" onclick="toggleWeek('weeks-phase3_w1')">
+        <div class="week-num">Weeks 19–20</div>
+        <div class="week-title">Hard Verbal — 700+ Level</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase3_w1', 1, 'weeks-phase3')" id="weeks-phase3_w1_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase3_w1_d0" onclick="toggleDay('weeks-phase3_w1_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">700+ level RC passages — long, complex, science-heavy</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w1_d1" onclick="toggleDay('weeks-phase3_w1_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">Advanced CR — paradox and inference question types</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w1_d2" onclick="toggleDay('weeks-phase3_w1_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekdays</div>
+          <div class="day-task">SC — subtle grammar errors and meaning-based questions</div>
+          <div><span class="topic-tag tag-verbal">Verbal</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w1_d3" onclick="toggleDay('weeks-phase3_w1_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Full verbal mock sections — Saturday deep session</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w1_d4" onclick="toggleDay('weeks-phase3_w1_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Verbal error log review — Sunday</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase3_w2" style="border-color: rgba(255,107,53,0.4);">
+      <div class="week-header" onclick="toggleWeek('weeks-phase3_w2')">
+        <div class="week-num">Week 21</div>
+        <div class="week-title">Full Simulation + MOCK TEST 3 🎯</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase3_w2', 2, 'weeks-phase3')" id="weeks-phase3_w2_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase3_w2_d0" onclick="toggleDay('weeks-phase3_w2_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon–Thu</div>
+          <div class="day-task">Time management focus — no question over 2.5 minutes</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w2_d1" onclick="toggleDay('weeks-phase3_w2_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon–Thu</div>
+          <div class="day-task">Pacing drills — practice skipping and guessing strategically</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w2_d2" onclick="toggleDay('weeks-phase3_w2_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Light review only — rest and prepare mentally</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w2_d3" onclick="toggleDay('weeks-phase3_w2_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">🎯 FULL MOCK TEST 3 — full exam conditions</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 3h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w2_d4" onclick="toggleDay('weeks-phase3_w2_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Deep analysis — where are the remaining points hiding?</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 2h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase3_w3" style="border-color: rgba(255,107,53,0.4);">
+      <div class="week-header" onclick="toggleWeek('weeks-phase3_w3')">
+        <div class="week-num">Week 22</div>
+        <div class="week-title">Full Simulation + MOCK TEST 4 🎯</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase3_w3', 3, 'weeks-phase3')" id="weeks-phase3_w3_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase3_w3_d0" onclick="toggleDay('weeks-phase3_w3_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon–Thu</div>
+          <div class="day-task">Focused refinement — only areas flagged in Mock 3</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w3_d1" onclick="toggleDay('weeks-phase3_w3_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon–Thu</div>
+          <div class="day-task">Speed + accuracy balance — aim for 0 careless errors</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase3_w3_d2" onclick="toggleDay('weeks-phase3_w3_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Rest — you've earned it</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w3_d3" onclick="toggleDay('weeks-phase3_w3_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">🎯 FULL MOCK TEST 4 — target 720–740</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 3h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase3_w3_d4" onclick="toggleDay('weeks-phase3_w3_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Celebrate progress + plan final 4-week push</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div></div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase-block" id="phase-4">
+  <div class="phase-header">
+    <div class="phase-icon p4">🏁</div>
+    <div>
+      <div class="phase-title">Phase 4 — Final Polish</div>
+      <div class="phase-subtitle">Weak area targeting, confidence building, rest</div>
+    </div>
+    <div class="phase-weeks">Weeks 23–26</div>
+  </div>
+  <div id="weeks-phase4"><div class="week-card" id="weeks-phase4_w0">
+      <div class="week-header" onclick="toggleWeek('weeks-phase4_w0')">
+        <div class="week-num">Weeks 23–24</div>
+        <div class="week-title">Weak Area Targeting</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase4_w0', 0, 'weeks-phase4')" id="weeks-phase4_w0_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase4_w0_d0" onclick="toggleDay('weeks-phase4_w0_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">All week</div>
+          <div class="day-task">Mock scores reveal remaining weak spots — attack those only</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase4_w0_d1" onclick="toggleDay('weeks-phase4_w0_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">All week</div>
+          <div class="day-task">Short timed drills daily — maintain speed and accuracy</div>
+          <div><span class="topic-tag tag-quant">Quant</span><span class="day-hours"> · 1h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase4_w0_d2" onclick="toggleDay('weeks-phase4_w0_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Focused mock sections on weak areas — Saturday</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 2.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase4_w0_d3" onclick="toggleDay('weeks-phase4_w0_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Weekend</div>
+          <div class="day-task">Sunday full review — refine, don't restart</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 1.5h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase4_w1">
+      <div class="week-header" onclick="toggleWeek('weeks-phase4_w1')">
+        <div class="week-num">Week 25</div>
+        <div class="week-title">Light Practice &amp; Confidence Building</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase4_w1', 1, 'weeks-phase4')" id="weeks-phase4_w1_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase4_w1_d0" onclick="toggleDay('weeks-phase4_w1_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon–Fri</div>
+          <div class="day-task">No new topics — only favourite question types, 30 min sessions</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase4_w1_d1" onclick="toggleDay('weeks-phase4_w1_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat</div>
+          <div class="day-task">One final full mock test — treat it like the real thing</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 3h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase4_w1_d2" onclick="toggleDay('weeks-phase4_w1_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sun</div>
+          <div class="day-task">Complete rest — brain needs recovery time</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0h</span></div>
+        </div>
+      </div></div></div></div><div class="week-card" id="weeks-phase4_w2" style="border-color: rgba(255,107,53,0.4);">
+      <div class="week-header" onclick="toggleWeek('weeks-phase4_w2')">
+        <div class="week-num">Week 26</div>
+        <div class="week-title">Final Week — Exam Ready 🏆</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('weeks-phase4_w2', 2, 'weeks-phase4')" id="weeks-phase4_w2_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid"><div class="day-item " id="weeks-phase4_w2_d0" onclick="toggleDay('weeks-phase4_w2_d0')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Mon</div>
+          <div class="day-task">Light revision — formulas and key grammar rules only, 45 mins</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.75h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase4_w2_d1" onclick="toggleDay('weeks-phase4_w2_d1')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Tue</div>
+          <div class="day-task">Light revision — CR strategies and DS approach reminder</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.75h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase4_w2_d2" onclick="toggleDay('weeks-phase4_w2_d2')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Wed</div>
+          <div class="day-task">Review your personal error log — know your patterns</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.75h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase4_w2_d3" onclick="toggleDay('weeks-phase4_w2_d3')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Thu</div>
+          <div class="day-task">Complete rest — no studying, sleep well</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0h</span></div>
+        </div>
+      </div><div class="day-item " id="weeks-phase4_w2_d4" onclick="toggleDay('weeks-phase4_w2_d4')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Fri</div>
+          <div class="day-task">Light walk-through of strategy notes only — then relax</div>
+          <div><span class="topic-tag tag-review">Review</span><span class="day-hours"> · 0.5h</span></div>
+        </div>
+      </div><div class="day-item weekend" id="weeks-phase4_w2_d5" onclick="toggleDay('weeks-phase4_w2_d5')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">Sat/Sun</div>
+          <div class="day-task">🏆 EXAM DAY — you are ready. Trust the process.</div>
+          <div><span class="topic-tag tag-mock">Mock</span><span class="day-hours"> · 4h</span></div>
+        </div>
+      </div></div></div></div></div>
+</div>
+
+<!-- DAILY SCHEDULE -->
+<div class="phase-block" id="phase-5">
+  <div class="phase-header">
+    <div class="phase-icon p1">📅</div>
+    <div>
+      <div class="phase-title">Daily Schedule Template</div>
+      <div class="phase-subtitle">Weekdays light, weekends deep — every week</div>
+    </div>
+  </div>
+  <table class="schedule-table">
+    <thead>
+      <tr><th>Day</th><th>Focus Area</th><th>Time</th><th>Type</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Monday</td><td>Quant — new concept or revision</td><td><span class="time-badge">1h</span></td><td><span class="topic-tag tag-quant">Quant</span></td></tr>
+      <tr><td>Tuesday</td><td>Verbal — new concept or revision</td><td><span class="time-badge">1h</span></td><td><span class="topic-tag tag-verbal">Verbal</span></td></tr>
+      <tr><td>Wednesday</td><td>Quant practice — timed problem sets</td><td><span class="time-badge">1h</span></td><td><span class="topic-tag tag-quant">Quant</span></td></tr>
+      <tr><td>Thursday</td><td>Verbal practice — timed problem sets</td><td><span class="time-badge">1h</span></td><td><span class="topic-tag tag-verbal">Verbal</span></td></tr>
+      <tr><td>Friday</td><td>Mixed review — weak areas + error log</td><td><span class="time-badge">1–1.5h</span></td><td><span class="topic-tag tag-review">Review</span></td></tr>
+      <tr><td class="weekend-row">Saturday</td><td>Deep dive — new topic or mock section (full focus)</td><td><span class="time-badge">2–2.5h</span></td><td><span class="topic-tag tag-mock">Weekend</span></td></tr>
+      <tr><td class="weekend-row">Sunday</td><td>Full review + formula sheet + next week prep</td><td><span class="time-badge">1.5–2h</span></td><td><span class="topic-tag tag-review">Review</span></td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 2rem;">
+    <div class="section-label">Time Budget</div>
+    <div class="rules-grid">
+      <div class="rule-card" style="border-left-color: var(--accent4)">
+        <div class="rule-num" style="color: var(--accent4)">3h</div>
+        <div class="rule-text">Quant — Mon + Wed + part of Fri</div>
+      </div>
+      <div class="rule-card" style="border-left-color: var(--accent4)">
+        <div class="rule-num" style="color: var(--accent4)">2h</div>
+        <div class="rule-text">Verbal — Tue + Thu</div>
+      </div>
+      <div class="rule-card" style="border-left-color: var(--accent4)">
+        <div class="rule-num" style="color: var(--accent4)">1h</div>
+        <div class="rule-text">IR + Review — Fri extra + Sun</div>
+      </div>
+      <div class="rule-card" style="border-left-color: var(--accent4)">
+        <div class="rule-num" style="color: var(--accent4)">4h</div>
+        <div class="rule-text">Weekend deep dive — Sat + Sun</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  Built for your GMAT 750+ journey · Progress saved in browser &nbsp;·&nbsp; <a href="https://www.mba.com/exams/gmat" target="_blank">Official GMAT Site</a>
+</footer>
+
+<script>
+const PLAN = {
+  phase1: [
+    {
+      week: "Week 1",
+      title: "Arithmetic Basics",
+      days: [
+        { day: "Mon", task: "Number properties — integers, factors, multiples, primes", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Sentence correction — subject-verb agreement rules", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 arithmetic questions (timed)", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 sentence correction questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Review errors from the week, update error log", tag: "review", hrs: "1h" },
+        { day: "Sat", task: "Percentages — concepts, formulas, common GMAT traps", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "20 mixed arithmetic + percentage questions, review all errors", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 2",
+      title: "Fractions, Decimals & Ratios",
+      days: [
+        { day: "Mon", task: "Fractions and decimals — operations and conversions", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Sentence correction — verb tense rules", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 fraction/decimal questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 verb tense questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Ratios and proportions — concept revision", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — ratio word problems (20 questions)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Mixed review — Week 1 + Week 2 topics, timed 30 mins", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 3",
+      title: "Algebra Part 1",
+      days: [
+        { day: "Mon", task: "Linear equations — one and two variables", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Critical reasoning — argument structure basics", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 linear equation questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 critical reasoning questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Quadratic equations — factoring and formula revision", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — algebra mixed (30 questions, timed)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Review errors + revise formula sheet", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 4",
+      title: "Algebra Part 2",
+      days: [
+        { day: "Mon", task: "Inequalities and absolute values", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Critical reasoning — strengthen and weaken question types", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 inequality questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 strengthen/weaken questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Word problems involving algebra", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — algebra word problems (25 questions)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Mini mock — quant only (20 questions, timed 35 mins)", tag: "mock", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 5",
+      title: "Geometry Part 1",
+      days: [
+        { day: "Mon", task: "Lines, angles, triangles — properties and formulas", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Reading comprehension — passage structure and main idea", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 triangle questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 2 RC passages with questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Circles — area, circumference, arc length", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — geometry mixed (25 questions)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Review + update formula sheet with all geometry formulas", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 6",
+      title: "Geometry Part 2",
+      days: [
+        { day: "Mon", task: "Quadrilaterals, polygons, coordinate geometry", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Reading comprehension — detail and inference questions", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 coordinate geometry questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 2 RC passages focusing on inference", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "3D geometry — volume and surface area basics", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — full geometry mock section (30 questions, timed)", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Sun", task: "Review errors + verbal review from Weeks 5–6", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 7",
+      title: "Statistics & Number Properties",
+      days: [
+        { day: "Mon", task: "Mean, median, mode, range, standard deviation basics", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Sentence correction — parallelism and modifiers", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 statistics questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 parallelism/modifier questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Divisibility, remainders, odd/even number properties", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — statistics + number properties mixed (30 questions)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Mini mock — quant only (25 questions, timed 45 mins)", tag: "mock", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 8",
+      title: "Phase 1 Review + MOCK TEST 1 🎯",
+      highlight: true,
+      days: [
+        { day: "Mon", task: "Revise all quant formulas and concepts from Weeks 1–7", tag: "review", hrs: "1h" },
+        { day: "Tue", task: "Revise all verbal concepts from Weeks 1–7", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 20 mixed quant questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 20 mixed verbal questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Rest or very light review only — conserve energy", tag: "review", hrs: "0.5h" },
+        { day: "Sat", task: "🎯 FULL MOCK TEST 1 — full exam conditions, 3 hours", tag: "mock", hrs: "3h", weekend: true },
+        { day: "Sun", task: "Deep review of Mock 1 — analyse every wrong answer", tag: "review", hrs: "2h", weekend: true }
+      ]
+    }
+  ],
+  phase2: [
+    {
+      week: "Week 9",
+      title: "Word Problems Intensive",
+      days: [
+        { day: "Mon", task: "Rate, time, work problems — master the SDT triangle", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Critical reasoning — assumption questions", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 rate/work problems", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 assumption questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Mixture and weighted average problems", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — word problems marathon (35 questions, timed)", tag: "quant", hrs: "2.5h", weekend: true },
+        { day: "Sun", task: "Review errors + target weak areas identified in Mock 1", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 10",
+      title: "Data Sufficiency — Introduction",
+      days: [
+        { day: "Mon", task: "Data sufficiency — what it is and how to approach it uniquely", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Reading comprehension — tone and author's purpose", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 basic data sufficiency questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 2 RC passages focusing on tone", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Data sufficiency — common traps and tricks to avoid", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — 25 data sufficiency questions (timed)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Mini mock — data sufficiency only (20 questions)", tag: "mock", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 11",
+      title: "Data Sufficiency — Advanced",
+      days: [
+        { day: "Mon", task: "Data sufficiency — number properties question types", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Sentence correction — comparisons and idioms", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 DS number property questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 comparison/idiom questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Data sufficiency — geometry and algebra question types", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — DS mixed (30 questions, timed)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Review + verbal review from this week", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 12",
+      title: "Probability & Combinatorics",
+      days: [
+        { day: "Mon", task: "Probability — basic concepts and formulas", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Critical reasoning — evaluate and bolden questions", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 15 probability questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 evaluate questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Permutations and combinations — basic concepts", tag: "quant", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — probability + combinatorics mixed (25 questions)", tag: "quant", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Mini mock — quant mixed (30 questions, timed 55 mins)", tag: "mock", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 13",
+      title: "Integrated Reasoning",
+      days: [
+        { day: "Mon", task: "IR — table analysis and graphics interpretation", tag: "ir", hrs: "1h" },
+        { day: "Tue", task: "IR — multi-source reasoning strategies", tag: "ir", hrs: "1h" },
+        { day: "Wed", task: "Practice — 10 IR table/graphics questions", tag: "ir", hrs: "1h" },
+        { day: "Thu", task: "Practice — 10 IR multi-source questions", tag: "ir", hrs: "1h" },
+        { day: "Fri", task: "IR — two-part analysis questions", tag: "ir", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — full IR section practice (timed 30 mins)", tag: "ir", hrs: "2h", weekend: true },
+        { day: "Sun", task: "Review IR + full verbal review from past weeks", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 14",
+      title: "Verbal Intensive Week",
+      days: [
+        { day: "Mon", task: "RC — science and business passage strategies", tag: "verbal", hrs: "1h" },
+        { day: "Tue", task: "SC — full grammar rule revision sprint", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Practice — 3 RC passages (timed)", tag: "verbal", hrs: "1h" },
+        { day: "Thu", task: "Practice — 20 SC questions (timed)", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "CR — all question types rapid revision", tag: "verbal", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — full verbal mock section (timed 75 mins)", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Sun", task: "Analyse verbal mock in detail — every error categorised", tag: "review", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 15",
+      title: "Speed & Accuracy Training",
+      days: [
+        { day: "Mon", task: "Quant — timed sets, 10 questions in 20 minutes", tag: "quant", hrs: "1h" },
+        { day: "Tue", task: "Verbal — timed sets, 10 questions in 20 minutes", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Mental math drills — calculation speed building", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Mixed timed sets — quant + verbal alternating", tag: "review", hrs: "1h" },
+        { day: "Fri", task: "Error log deep review — revisit all recurring mistake types", tag: "review", hrs: "1h" },
+        { day: "Sat", task: "Deep dive — timed mixed mock (50 questions)", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Sun", task: "Review + update error log + plan for Mock 2", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 16",
+      title: "Phase 2 Review + MOCK TEST 2 🎯",
+      highlight: true,
+      days: [
+        { day: "Mon", task: "Revise all quant topics from Phase 2", tag: "review", hrs: "1h" },
+        { day: "Tue", task: "Revise all verbal topics from Phase 2", tag: "verbal", hrs: "1h" },
+        { day: "Wed", task: "Mixed practice — 25 questions", tag: "quant", hrs: "1h" },
+        { day: "Thu", task: "Mixed practice — 25 questions", tag: "verbal", hrs: "1h" },
+        { day: "Fri", task: "Rest or very light review only", tag: "review", hrs: "0.5h" },
+        { day: "Sat", task: "🎯 FULL MOCK TEST 2 — full exam conditions, 3 hours", tag: "mock", hrs: "3h", weekend: true },
+        { day: "Sun", task: "Deep review — compare with Mock 1, chart improvement", tag: "review", hrs: "2h", weekend: true }
+      ]
+    }
+  ],
+  phase3: [
+    {
+      week: "Weeks 17–18",
+      title: "Hard Quant — 700+ Level",
+      days: [
+        { day: "Weekdays", task: "700+ level quant questions daily — push the difficulty ceiling", tag: "quant", hrs: "1h" },
+        { day: "Weekdays", task: "Heavy data sufficiency practice — target your weak DS types", tag: "quant", hrs: "1h" },
+        { day: "Weekdays", task: "Timed sets every single session — no untimed practice", tag: "quant", hrs: "1h" },
+        { day: "Weekend", task: "Full quant mock sections — Saturday deep session", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Weekend", task: "Error log + formula review — Sunday", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Weeks 19–20",
+      title: "Hard Verbal — 700+ Level",
+      days: [
+        { day: "Weekdays", task: "700+ level RC passages — long, complex, science-heavy", tag: "verbal", hrs: "1h" },
+        { day: "Weekdays", task: "Advanced CR — paradox and inference question types", tag: "verbal", hrs: "1h" },
+        { day: "Weekdays", task: "SC — subtle grammar errors and meaning-based questions", tag: "verbal", hrs: "1h" },
+        { day: "Weekend", task: "Full verbal mock sections — Saturday deep session", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Weekend", task: "Verbal error log review — Sunday", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 21",
+      title: "Full Simulation + MOCK TEST 3 🎯",
+      highlight: true,
+      days: [
+        { day: "Mon–Thu", task: "Time management focus — no question over 2.5 minutes", tag: "quant", hrs: "1h" },
+        { day: "Mon–Thu", task: "Pacing drills — practice skipping and guessing strategically", tag: "review", hrs: "1h" },
+        { day: "Fri", task: "Light review only — rest and prepare mentally", tag: "review", hrs: "0.5h" },
+        { day: "Sat", task: "🎯 FULL MOCK TEST 3 — full exam conditions", tag: "mock", hrs: "3h", weekend: true },
+        { day: "Sun", task: "Deep analysis — where are the remaining points hiding?", tag: "review", hrs: "2h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 22",
+      title: "Full Simulation + MOCK TEST 4 🎯",
+      highlight: true,
+      days: [
+        { day: "Mon–Thu", task: "Focused refinement — only areas flagged in Mock 3", tag: "review", hrs: "1h" },
+        { day: "Mon–Thu", task: "Speed + accuracy balance — aim for 0 careless errors", tag: "quant", hrs: "1h" },
+        { day: "Fri", task: "Rest — you've earned it", tag: "review", hrs: "0h" },
+        { day: "Sat", task: "🎯 FULL MOCK TEST 4 — target 720–740", tag: "mock", hrs: "3h", weekend: true },
+        { day: "Sun", task: "Celebrate progress + plan final 4-week push", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    }
+  ],
+  phase4: [
+    {
+      week: "Weeks 23–24",
+      title: "Weak Area Targeting",
+      days: [
+        { day: "All week", task: "Mock scores reveal remaining weak spots — attack those only", tag: "review", hrs: "1h" },
+        { day: "All week", task: "Short timed drills daily — maintain speed and accuracy", tag: "quant", hrs: "1h" },
+        { day: "Weekend", task: "Focused mock sections on weak areas — Saturday", tag: "mock", hrs: "2.5h", weekend: true },
+        { day: "Weekend", task: "Sunday full review — refine, don't restart", tag: "review", hrs: "1.5h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 25",
+      title: "Light Practice & Confidence Building",
+      days: [
+        { day: "Mon–Fri", task: "No new topics — only favourite question types, 30 min sessions", tag: "review", hrs: "0.5h" },
+        { day: "Sat", task: "One final full mock test — treat it like the real thing", tag: "mock", hrs: "3h", weekend: true },
+        { day: "Sun", task: "Complete rest — brain needs recovery time", tag: "review", hrs: "0h", weekend: true }
+      ]
+    },
+    {
+      week: "Week 26",
+      title: "Final Week — Exam Ready 🏆",
+      highlight: true,
+      days: [
+        { day: "Mon", task: "Light revision — formulas and key grammar rules only, 45 mins", tag: "review", hrs: "0.75h" },
+        { day: "Tue", task: "Light revision — CR strategies and DS approach reminder", tag: "review", hrs: "0.75h" },
+        { day: "Wed", task: "Review your personal error log — know your patterns", tag: "review", hrs: "0.75h" },
+        { day: "Thu", task: "Complete rest — no studying, sleep well", tag: "review", hrs: "0h" },
+        { day: "Fri", task: "Light walk-through of strategy notes only — then relax", tag: "review", hrs: "0.5h" },
+        { day: "Sat/Sun", task: "🏆 EXAM DAY — you are ready. Trust the process.", tag: "mock", hrs: "4h", weekend: true }
+      ]
+    }
+  ]
+};
+
+const TAG_CLASS = {
+  quant: 'tag-quant',
+  verbal: 'tag-verbal',
+  ir: 'tag-ir',
+  mock: 'tag-mock',
+  review: 'tag-review'
+};
+
+const TAG_LABEL = {
+  quant: 'Quant',
+  verbal: 'Verbal',
+  ir: 'IR',
+  mock: 'Mock',
+  review: 'Review'
+};
+
+function renderWeeks(weeks, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  let html = '';
+  weeks.forEach((week, wi) => {
+    const id = containerId + '_w' + wi;
+    const highlight = week.highlight ? 'style="border-color: rgba(255,107,53,0.4);"' : '';
+    html += `<div class="week-card" id="${id}" ${highlight}>
+      <div class="week-header" onclick="toggleWeek('${id}')">
+        <div class="week-num">${week.week}</div>
+        <div class="week-title">${week.title}</div>
+        <button class="week-complete-btn" onclick="event.stopPropagation(); toggleWeekComplete('${id}', ${wi}, '${containerId}')" id="${id}_cbtn">Mark done</button>
+        <div class="week-chevron">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-grid">`;
+    week.days.forEach((d, di) => {
+      const dayId = id + '_d' + di;
+      const wknd = d.weekend ? 'weekend' : '';
+      html += `<div class="day-item ${wknd}" id="${dayId}" onclick="toggleDay('${dayId}')">
+        <div class="day-checkbox"></div>
+        <div>
+          <div class="day-label">${d.day}</div>
+          <div class="day-task">${d.task}</div>
+          <div><span class="topic-tag ${TAG_CLASS[d.tag]}">${TAG_LABEL[d.tag]}</span><span class="day-hours"> · ${d.hrs}</span></div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div></div>`;
+  });
+  container.innerHTML = html;
+  loadState();
+}
+
+function toggleWeek(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+function toggleWeekComplete(id, wi, phase) {
+  const card = document.getElementById(id);
+  const done = card.classList.toggle('completed');
+  const btn = document.getElementById(id + '_cbtn');
+  btn.textContent = done ? '✓ Done' : 'Mark done';
+  const key = 'wc_' + id;
+  localStorage.setItem(key, done ? '1' : '0');
+  updateProgress();
+}
+
+function toggleDay(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('done');
+  localStorage.setItem('d_' + id, el.classList.contains('done') ? '1' : '0');
+  updateProgress();
+}
+
+function loadState() {
+  document.querySelectorAll('.day-item').forEach(el => {
+    if (localStorage.getItem('d_' + el.id) === '1') el.classList.add('done');
+  });
+  document.querySelectorAll('.week-card').forEach(card => {
+    if (localStorage.getItem('wc_' + card.id) === '1') {
+      card.classList.add('completed');
+      const btn = document.getElementById(card.id + '_cbtn');
+      if (btn) btn.textContent = '✓ Done';
+    }
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.day-item');
+  const done = document.querySelectorAll('.day-item.done');
+  const total = all.length;
+  const completed = done.length;
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  document.getElementById('main-progress').style.width = pct + '%';
+  document.getElementById('pct-label').textContent = pct + '% complete';
+  document.getElementById('progress-sub').textContent = completed + ' of ' + total + ' tasks completed';
+}
+
+function showPhase(idx, btn) {
+  document.querySelectorAll('.phase-block').forEach(b => b.classList.remove('visible'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('phase-' + idx).classList.add('visible');
+  btn.classList.add('active');
+}
+
+function downloadSelf() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gmat-study-plan.html';
+  a.click();
+}
+
+renderWeeks(PLAN.phase1, 'weeks-phase1');
+renderWeeks(PLAN.phase2, 'weeks-phase2');
+renderWeeks(PLAN.phase3, 'weeks-phase3');
+renderWeeks(PLAN.phase4, 'weeks-phase4');
+</script>
+
+
+</body></html>
